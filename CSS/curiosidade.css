@@ -1,0 +1,80 @@
+#curiosidades {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.carousel {
+  display: flex;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.card {
+  min-width: 280px;
+  margin-right: 15px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  flex-shrink: 0;
+  height: auto; /* ajusta altura conforme o texto */
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 10px;
+}
+
+.card-content h3 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.card-content p {
+  font-size: 1rem;
+  color: #555;
+  white-space: normal;   /* permite quebra automática */
+  word-wrap: break-word; /* quebra palavras grandes */
+  line-height: 1.5;      /* deixa o texto mais espaçado */
+  text-align: left;      /* opcional: alinha à esquerda */
+}
+
+.arrow {
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.arrow.left {
+  left: 0;
+}
+
+.arrow.right {
+  right: 0;
+}
+
+@media (max-width: 768px) {
+  .card {
+    min-width: 220px;
+  }
+  .card img {
+    height: 150px;
+  }
+}

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoção de Gatos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fefaf6;
+      color: #333333;
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: #f48bcf;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      font-size: 2.4rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 600;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: url('./img/nino-pequeno-abraza-gato-enfoque-selectivo_472916-42122.avif') center/cover no-repeat;
+      padding: 80px 20px;
+      text-align: left;
+      color: white;
+      background-blend-mode: darken;
+      background-color: rgba(239, 140, 184, 0.4);
+      position: relative;
+    }
+    .bb-parque{
+        position: relative;
+    }
+    .hero h2 {
+      font-size: 3.0rem;
+      color: #f7f5f6;
+      margin-top: 40px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #ea69bd;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: background 0.3s ease;
+      margin-left: 13%;
+    }
+    .btn:hover {
+      background-color: #e50b9c;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 15px;
+      text-align: center;
+    }
+    .card-content h3 {
+      margin-bottom: 5px;
+      color: #333;
+    }
+    .card-content p {
+      font-size: 0.95rem;
+      color: #666666;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    form label {
+      font-weight: 600;
+      display: block;
+      margin-top: 10px;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    form button {
+      margin-top: 15px;
+      background-color: #ea69bd;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    form button:hover {
+      background-color: #ea69bd;
+    }
+
+    footer {
+      background-color: #ea69bd;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    /* Responsividade extra */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+    }
+ .carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    cursor: grab;
+  }
+  .carousel-track:active {
+    cursor: grabbing;
+  }
+  .carousel-track::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  .card {
+    min-width: 250px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .card-content {
+    padding: 10px;
+  }
+
+  .prev, .next {
+    background-color: rgba(255, 77, 187, 0.8);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    padding: 10px;
+    cursor: pointer;
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    transition: background 0.3s ease;
+  }
+  .prev:hover, .next:hover {
+    background-color: rgba(244, 159, 224, 0.9);
+  }
+
+  .prev { left: 10px; }
+  .next { right: 10px; }
+
+
+  .whatsapp-button {
+  position: fixed;
+  bottom: 20px;   /* distância da base da tela */
+  right: 20px;    /* distância da lateral */
+  background-color: #25d366;
+  padding: 12px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: transform 0.2s ease-in-out;
+}
+
+.whatsapp-button img {
+  width: 28px;
+  height: 28px;
+  filter: invert(1);
+}
+
+.whatsapp-button:hover {
+  transform: scale(1.1);
+}
+
+/* Seção "Você Sabia" isolada */
+#voce-sabia {
+  padding: 40px 20px;
+  background: #fafafa;
+  text-align: center;
+}
+
+#voce-sabia h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Container do carrossel */
+#voce-sabia .vs-carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Área rolável */
+#voce-sabia .vs-carousel {
+  display: flex;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  gap: 20px;
+  max-width: 80%;
+}
+
+/* Seção "Você Sabia" */
+#voce-sabia {
+  padding: 40px 20px;
+  background: #fafafa;
+  text-align: center;
+}
+
+#voce-sabia h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Container do carrossel */
+#voce-sabia .vs-carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Área rolável */
+#voce-sabia .vs-carousel {
+  display: flex;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  gap: 20px;
+  max-width: 80%;
+}
+
+/* Card com imagem */
+#voce-sabia .vs-card {
+  flex: 0 0 auto;
+  width: 250px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+#voce-sabia .vs-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+#voce-sabia .vs-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+#voce-sabia .vs-card p {
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+/* Botões */
+#voce-sabia .vs-prev,
+#voce-sabia .vs-next {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background 0.3s ease;
+}
+
+#voce-sabia .vs-prev:hover,
+#voce-sabia .vs-next:hover {
+  background: #555;
+}
+
+#gatos {
+  padding: 40px 0;
+}
+
+#gatos h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#gatos .carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#gatos .carousel {
+  display: flex;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  gap: 20px;
+  width: 100%;
+}
+
+#gatos .card {
+  flex: 0 0 calc(16.66% - 20px); /* 6 cards no desktop */
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  text-align: center;
+}
+
+#gatos .card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+#gatos .card-content {
+  padding: 10px;
+}
+
+#gatos .carousel-wrapper button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+#gatos .carousel-wrapper .prev {
+  left: 10px;
+}
+
+#gatos .carousel-wrapper .next {
+  right: 10px;
+}
+
+/* Responsivo */
+@media (max-width: 1024px) {
+  #gatos .card {
+    flex: 0 0 calc(25% - 20px); /* 4 cards */
+  }
+}
+
+@media (max-width: 768px) {
+  #gatos .card {
+    flex: 0 0 calc(33.33% - 20px); /* 3 cards */
+  }
+}
+
+@media (max-width: 480px) {
+  #gatos .card {
+    flex: 0 0 calc(50% - 20px); /* 2 cards */
+  }
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🐾 Gato Aqui, Gato Acolá</h1>
+    <nav>
+      <a href="#home">Início</a>
+      <a href="#gatos">Gatos</a>
+      <a href="#adotar">Adotar</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a href="#parcerias">Parcerias</a>
+      <a href="#voce-sabia">Você Sabia?</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Um Match de Amor Verdadeiro</h2>
+    <a href="#gatos" class="btn">Ver Gatos Disponíveis</a>
+  </section>
+
+<section class="container" id="gatos">
+  <h2>🐱 Gatos para Adoção</h2>
+  <div class="carousel-wrapper">
+    <button class="prev">&#10094;</button>
+    <div class="carousel">
+      <div class="card">
+        <img src="./img/download.jpg" alt="Mingau">
+        <div class="card-content">
+          <h3>Mingau</h3>
+          <p>2 anos • Carinhoso</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./img/download (2).jpg" alt="Luna">
+        <div class="card-content">
+          <h3>Luna</h3>
+          <p>1 ano • Brincalhona</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./img/download (1).jpg" alt="Thor">
+        <div class="card-content">
+          <h3>Thor</h3>
+          <p>3 anos • Calmo</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./img/download (3).jpg" alt="Mel">
+        <div class="card-content">
+          <h3>Mel</h3>
+          <p>4 meses • Curiosa</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./img/download (4).jpg" alt="Simba">
+        <div class="card-content">
+          <h3>Simba</h3>
+          <p>2 anos • Brincalhão</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./img/download (5).jpg" alt="Nina">
+        <div class="card-content">
+          <h3>Nina</h3>
+          <p>1 ano • Doce</p>
+        </div>
+      </div>
+    </div>
+    <button class="next">&#10095;</button>
+  </div>
+</section>
+
+  <section class="container" id="adotar">
+    <h2>📋 Formulário de Adoção</h2>
+    <form>
+      <label>Nome completo</label>
+      <input type="text" required>
+
+      <label>Telefone</label>
+      <input id="telefone" type="tel" inputmode="numeric" autocomplete="tel"
+       placeholder="(00) 00000-0000" required/>
+
+      <label>Gato de interesse</label>
+      <select required>
+        <option value="">Selecione...</option>
+        <option>Mingau</option>
+        <option>Luna</option>
+        <option>Thor</option>
+        <option>Preincesa</option>
+        <option>Cotoco</option>
+        <option>Mel</option>
+        <option>Juarez</option>
+      </select>
+
+      <label>Por que deseja adotar?</label>
+      <textarea rows="4" required></textarea>
+
+      <button type="submit">Enviar Solicitação</button>
+    </form>
+  </section>
+
+ <section class="container" id="parcerias">
+  <h2>🤝 Nossas Parcerias</h2>
+  <div class="carousel-track" data-track="parcerias">
+    <div class="parceria-card"><img src="./Parcerias/shopping-dog.jpg" alt="Shop Dog & Cat"></div>
+    <div class="parceria-card"><img src="./Parcerias/milenio-racoes.png" alt="Milênio Rações"></div>
+    <div class="parceria-card"><img src="./Parcerias/altamira-plantas.jpg" alt="Altamira Plantas"></div>
+    <div class="parceria-card"><img src="./Parcerias/vitoria-flores.jpg" alt="Vitória Flores"></div>
+    <div class="parceria-card"><img src="./Parcerias/prefeitura-altamira.png" alt="Prefeitura de Altamira"></div>
+    <div class="parceria-card"><img src="./Parcerias/faculdade-serra-dourada.png" alt="Faculdade Serra Dourada"></div>
+   </div>
+</section>
+
+<section id="voce-sabia">
+  <h2>🐾 Você Sabia?</h2>
+  
+  <div class="vs-carousel-container">
+    <button class="vs-prev">&#10094;</button>
+    
+    <div class="vs-carousel">
+      <div class="vs-card">
+        <img src="./Curiosidades/gato-dormindo-capa.jpg" alt="Gatos Dormindo">
+        <h3>Gatos Dorminhocos</h3>
+        <p>Gatos podem dormir até 16 horas por dia para economizar energia.</p>
+      </div>
+      <div class="vs-card">
+        <img src="./Curiosidades/ronronando.jpg" alt="Ronronar">
+        <h3>Ronronar Terapêutico</h3>
+        <p>O ronronar dos gatos ajuda a reduzir o estresse e até melhora a pressão arterial.</p>
+      </div>
+      <div class="vs-card">
+        <img src="./Curiosidades/presidio.jpg" alt="Gatos em Presídios">
+        <h3>Orelhas Poderosas</h3>
+        <p>Alguns presídios utilizam gatos como mascotes de presos ajudando na ressocialização.</p>
+      </div>
+      <div class="vs-card">
+        <img src="./Curiosidades/gato-tricolor.jpg" alt="Gatos Tricolores">
+        <h3>Gatos Tricolores</h3>
+        <p>Apenas 1 em 3000 gatos tricolores é macho.</p>
+      </div>
+
+      <div class="vs-card">
+        <img src="./Curiosidades/independente.jpg" alt="Gatos Independentes">
+        <h3>Independentes</h3>
+        <p>Alguns gatos reconhecem o próprio nome, mas escolhem ignorar quando não querem responder.</p>
+      </div>
+
+       <div class="vs-card">
+        <img src="./Curiosidades/melancia.jpg" alt="Comida para Gatos">
+        <h3>Comidas para Gatos</h3>
+        <p>Gatinhos podem comer algumas frutas e legumes sem que faça mal.</p>
+      </div>
+    </div>
+    
+    <button class="vs-next">&#10095;</button>
+  </div>
+</section>
+  <script>
+ function initCarousel(sectionId) {
+  const section = document.querySelector(sectionId);
+  const carousel = section.querySelector('.carousel');
+  const prevBtn = section.querySelector('.prev');
+  const nextBtn = section.querySelector('.next');
+
+  prevBtn.addEventListener('click', () => {
+    carousel.scrollBy({
+      left: -carousel.offsetWidth / 2,
+      behavior: 'smooth'
+    });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    carousel.scrollBy({
+      left: carousel.offsetWidth / 2,
+      behavior: 'smooth'
+    });
+  });
+}
+
+// Iniciar carrossel de gatos
+initCarousel('#gatos');
+</script>
+</section>
+
+
+
+  <section class="container" id="sobre">
+    <h2>💖 Sobre Nós</h2>
+    <p>Somos pessoas que, diante do sofrimento aninal, decidimos fazer a diferença.</p>
+  </section>
+
+  <section class="container" id="contato">
+    <h2>📞 Contato</h2>
+    <p>Email: gatoaquigatoacola@gmail.com</p>
+    <p>Instagram: <a href="#" target="_blank">@gatoaqui_gatoacola</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Adoção de Gatos • Feito com ❤️ por amantes de felinos</p>
+  </footer>
+
+
+  <script>
+  const track = document.querySelector('.carousel-track');
+  const prevBtn = document.querySelector('.prev');
+  const nextBtn = document.querySelector('.next');
+  const cardWidth = document.querySelector('.card').offsetWidth + 20; // largura + gap
+
+  // Setas de navegação
+  nextBtn.addEventListener('click', () => {
+    track.scrollBy({ left: cardWidth, behavior: 'smooth' });
+  });
+  prevBtn.addEventListener('click', () => {
+    track.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+  });
+
+  // Arrastar com mouse e toque
+  let isDown = false;
+  let startX;
+  let scrollLeft;
+
+  track.addEventListener('mousedown', (e) => {
+    isDown = true;
+    track.classList.add('active');
+    startX = e.pageX - track.offsetLeft;
+    scrollLeft = track.scrollLeft;
+  });
+
+  track.addEventListener('mouseleave', () => {
+    isDown = false;
+  });
+
+  track.addEventListener('mouseup', () => {
+    isDown = false;
+  });
+
+  track.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    const walk = (x - startX) * 1.5; // velocidade do arraste
+    track.scrollLeft = scrollLeft - walk;
+  });
+
+  // Suporte para celular (touch)
+  track.addEventListener('touchstart', (e) => {
+    isDown = true;
+    startX = e.touches[0].pageX - track.offsetLeft;
+    scrollLeft = track.scrollLeft;
+  });
+
+  track.addEventListener('touchend', () => {
+    isDown = false;
+  });
+
+  track.addEventListener('touchmove', (e) => {
+    if (!isDown) return;
+    const x = e.touches[0].pageX - track.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    track.scrollLeft = scrollLeft - walk;
+  });
+  </script>
+
+
+<script>
+function autoScrollParcerias() {
+  const track = document.querySelector('.carousel-track[data-track="parcerias"]');
+  
+  // Duplicar os itens para efeito infinito
+  track.innerHTML += track.innerHTML;
+
+  let scrollSpeed = 0.8; // velocidade ajustável
+
+  function scroll() {
+    track.scrollLeft += scrollSpeed;
+
+    // Quando chegar no meio, volta sem animação
+    if (track.scrollLeft >= track.scrollWidth / 2) {
+      track.scrollLeft = 0;
+    }
+
+    requestAnimationFrame(scroll); // nunca para
+  }
+
+  scroll();
+}
+
+// Garantir que o script só roda quando a página está carregada
+document.addEventListener("DOMContentLoaded", autoScrollParcerias);
+
+function initCarousel(carouselSelector) {
+  const carousel = document.querySelector(carouselSelector);
+  const track = carousel.querySelector('.carousel-track');
+  const prevBtn = carousel.querySelector('.prev');
+  const nextBtn = carousel.querySelector('.next');
+  const cards = carousel.querySelectorAll('.card');
+
+  let index = 0;
+  const cardWidth = cards[0].offsetWidth + 15;
+
+  nextBtn.addEventListener('click', () => {
+    index++;
+    if (index > cards.length - 1) index = 0;
+    track.style.transform = `translateX(${-index * cardWidth}px)`;
+  });
+
+  prevBtn.addEventListener('click', () => {
+    index--;
+    if (index < 0) index = cards.length - 1;
+    track.style.transform = `translateX(${-index * cardWidth}px)`;
+  });
+}
+
+// Inicializa todos os carrosséis
+initCarousel('#gatos');
+initCarousel('#voce-sabia');
+initCarousel('#parcerias');
+
+</script>
+
+
+
+<script>
+  (function () {
+    const tel = document.getElementById('telefone');
+
+    const formatPhoneBR = (value) => {
+      // apenas números, limite 11 dígitos (DD + 9)
+      const digits = value.replace(/\D/g, '').slice(0, 11);
+      const d = digits.length;
+
+      if (d === 0) return '';
+      if (d < 3) return `(${digits}`;
+      
+      const ddd = digits.slice(0, 2);
+      const rest = digits.slice(2);
+
+      // celular (9 dígitos no número) quando rest >= 9
+      if (rest.length > 6) {
+        // se tiver 9 dígitos no restante, usa 5+4; senão 4+4
+        if (rest.length >= 9) {
+          const p1 = rest.slice(0, 5);
+          const p2 = rest.slice(5, 9);
+          return `(${ddd}) ${p1}${p2 ? '-' + p2 : ''}`;
+        } else {
+          const p1 = rest.slice(0, 4);
+          const p2 = rest.slice(4, 8);
+          return `(${ddd}) ${p1}${p2 ? '-' + p2 : ''}`;
+        }
+      }
+
+      // enquanto digita, monta progressivo
+      if (rest.length <= 4) return `(${ddd}) ${rest}`;
+      return `(${ddd}) ${rest.slice(0,4)}-${rest.slice(4)}`;
+    };
+
+    const applyMask = () => {
+      const posStart = tel.selectionStart;
+      const rawBefore = tel.value;
+      tel.value = formatPhoneBR(rawBefore);
+
+      // ajuste simples do cursor (opcional, mantém perto do fim)
+      const end = tel.value.length;
+      tel.setSelectionRange(end, end);
+    };
+
+    tel.addEventListener('input', applyMask);
+    tel.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text') || '';
+      const digits = text.replace(/\D/g, '').slice(0, 11);
+      tel.value = digits;
+      applyMask();
+    });
+  })();
+</script>
+
+<!-- Botão WhatsApp -->
+<a href="https://wa.me/93992424878" 
+   class="whatsapp-button" 
+   target="_blank" 
+   aria-label="Fale conosco no WhatsApp">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp">
+</a>
+
+
+
+
+
+</body>
+</html>
